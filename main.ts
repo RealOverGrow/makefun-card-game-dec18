@@ -5,6 +5,7 @@
 // from the kit as the bounty requires). Print is not delivery: the files under the
 // output directory are the entry, and this program asserts they exist before exiting.
 // Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Screenshots: 1-title, 2-play, 3-win, 4-loss (1280x720 JPEG, each under 256 KiB).
 // Play locally by opening game/index.html in a desktop browser (static, offline).
 
 import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
