@@ -12,7 +12,7 @@ deal damage equal to the margin. 416 generated cards (8 houses × 13 ranks × 4 
 Burning, Guarded, Mirrored, Gilded) and 2,304 generated rivals (24 names × 12 epithets
 × 8 temperaments) on an endless ladder — win a round, heal, face the next chair.
 The table auto-plays an attract duel behind the title until you sit down.
-Click a card or press 1–7; R restarts, Space continues. Gold-ringed cards are the
+Click a card or press 1–7 (gold ring = the answer takes the trick after its flip); R restarts, Space continues. Gold-ringed cards are the
 answers that take the current trick after their flip.
 
 ## Run it
