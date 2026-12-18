@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Table — every card played flips whether high or low wins</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">⇅</span> GRAVITY TABLE
+      <span class="brand-rule">every card played flips whether high or low wins</span></div>
+    <div class="hud-chips">
+      <span class="chip">ROUND <b id="hud-round">1</b></span>
+      <span class="chip">SCORE <b id="hud-score">0</b></span>
+      <span class="chip">DECK <b id="hud-deck">36</b></span>
+      <span class="chip">STREAK <b id="hud-streak">0</b></span>
+      <span class="chip gold">416 cards · 2,304 rivals</span>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="rival-zone">
+      <div class="fighter" id="rival-card">
+        <div class="avatar" id="rival-avatar">☾</div>
+        <div class="fighter-meta">
+          <div class="fighter-name" id="rival-name">—</div>
+          <div class="fighter-sub" id="rival-sub">—</div>
+          <div class="lifebar"><div class="lifefill rival-fill" id="rival-life-fill"></div>
+            <span class="life-num" id="rival-life-num">24</span></div>
+        </div>
+        <div class="fighter-stats" id="rival-stats">tricks 0 · dmg 0</div>
+      </div>
+      <div id="rival-hand" aria-label="rival hand"></div>
+    </section>
+
+    <section id="center">
+      <div id="gravity-dial">
+        <div id="gravity-arrow">▲</div>
+        <div id="gravity-label">HIGH WINS</div>
+        <div id="gravity-sub">next card played flips it to LOW</div>
+        <div id="gravity-pips" title="gravity history"></div>
+      </div>
+      <div id="slots">
+        <div class="slot-wrap"><div class="slot-label" id="slot-rival-label">RIVAL</div>
+          <div class="slot" id="slot-rival"></div></div>
+        <div id="vs">VS</div>
+        <div class="slot-wrap"><div class="slot-label" id="slot-you-label">YOU</div>
+          <div class="slot" id="slot-you"></div></div>
+      </div>
+      <div id="banner">The table is live — watch the gravity flip.</div>
+      <div id="log"></div>
+    </section>
+
+    <aside id="rail">
+      <h3>THE ONE RULE</h3>
+      <p>Every card played <b>flips gravity</b>. The trick is judged under the
+      gravity standing after the second card lands — so the lead card is played
+      for the world it creates, not the world it leaves.</p>
+      <h3>TRAITS</h3>
+      <ul class="legend">
+        <li><span class="trait t-burning">Burning</span> +2 damage on a won trick</li>
+        <li><span class="trait t-guarded">Guarded</span> blocks 2 damage on a lost trick</li>
+        <li><span class="trait t-mirrored">Mirrored</span> wins tied tricks</li>
+        <li><span class="trait t-gilded">Gilded</span> +3 score on a won trick</li>
+        <li><span class="trait t-res">Resonance</span> same house as foe: +2 score</li>
+      </ul>
+      <h3>MATCH</h3>
+      <div id="match-stats">trick 1 · you lead</div>
+      <h3>NEXT RIVAL</h3>
+      <div id="next-rival">—</div>
+      <div class="keys">click a card or press <b>1–7</b> · <b>R</b> restart · <b>Space</b> continue</div>
+    </aside>
+
+    <section id="you-zone">
+      <div class="fighter" id="you-card">
+        <div class="avatar you-avatar">✦</div>
+        <div class="fighter-meta">
+          <div class="fighter-name">You, the Tablekeeper</div>
+          <div class="fighter-sub" id="you-sub">keeper of the flipping table</div>
+          <div class="lifebar"><div class="lifefill you-fill" id="you-life-fill"></div>
+            <span class="life-num" id="you-life-num">24</span></div>
+        </div>
+        <div class="fighter-stats" id="you-stats">tricks 0 · dmg 0</div>
+      </div>
+      <div id="your-hand" aria-label="your hand"></div>
+    </section>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-box">
+        <div id="overlay-kicker">GRAVITY TABLE</div>
+        <h1 id="overlay-title">Every card played flips<br>whether high or low wins</h1>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn">Take your seat</button>
+        <div id="overlay-foot">416 generated cards (8 houses × 13 ranks × 4 traits) ·
+          2,304 generated rivals (24 names × 12 epithets × 8 temperaments)</div>
+      </div>
+    </div>
+    <div id="floaters"></div>
+  </main>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
